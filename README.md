@@ -26,7 +26,7 @@ npm run serve     # http://localhost:4173 and /fleet/
 | 01 About | six capability cards |
 | 02 History | founding timeline, Apr 2020 onward |
 | 03 A-BOX | legacy platform, specs from the one-pager in `docs/` |
-| 04 TAK Revamp | flagship, "Shipping · v1.11"; six capability cards matching RTAK Server 1.11.2; live interface preview with a Situational video toggle |
+| 04 TAK Revamp | flagship, "v2.6 · release candidate"; twelve capability cards matching the RTAK Server README at 2.6.0-rc2 (RTAK Live, voice, AES-256 / FIPS 140-3, the CNSA 2.0 layer, the RTAK bridge), each with its limits; live interface preview (a simulation of the map and video tools) with a Situational video toggle |
 | 05 Coming Soon | Situational Awareness Room simulation (inspector, telemetry, enrollment flow) + RTAK Fleet teaser |
 | 06 Projects | representative engagements |
 | 07 Leadership | founder bio |

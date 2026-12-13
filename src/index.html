@@ -713,7 +713,7 @@
     <div class="reveal max-w-4xl">
       <div class="flex flex-wrap items-center gap-3">
         <span class="font-mono text-xs uppercase tracking-[0.28em] text-emerald-400">04 / Flagship Product</span>
-        <span class="rounded-md bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-emerald-300 ring-1 ring-emerald-400/25">Shipping &middot; v1.11</span>
+        <span class="rounded-md bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-emerald-300 ring-1 ring-emerald-400/25">v2.6 &middot; release candidate</span>
       </div>
       <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
         Next-Gen <span class="text-gradient">TAK Server Revamp</span>
@@ -725,8 +725,13 @@
         A ground-up rebuild of the tactical server experience — the common operating picture your
         teams already trust, delivered through a modern browser interface fast enough to run an
         incident from. Shipping today as <span class="font-semibold text-white">RTAK Server</span>:
-        one installer, on your own Linux machine, nothing else to set up. Phones join with ATAK or
-        iTAK, and live video comes in from any drone whose app streams RTMP, RTSP or SRT.
+        one installer, on your own Linux machine, nothing else to set up. Phones join with ATAK,
+        iTAK or RTAK Live &mdash; a QR code opens it in the phone&rsquo;s browser, with nothing to
+        install &mdash; and live video comes in from any drone whose app streams RTMPS, RTSPS or SRT.
+      </p>
+      <p class="mt-4 text-sm leading-relaxed text-slate-400">
+        What is described below is RTAK Server 2.6, a release candidate. Voice, the quantum-safe
+        layer and the RTAK bridge are new in the 2.x versions and are still being field-tested.
       </p>
 
       <h3 class="mt-9 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Designed for</h3>
@@ -743,7 +748,10 @@
       </div>
     </div>
 
-    <!-- Core features grid: every claim here is in the RTAK Server README at v1.11.3 -->
+    <!-- Core features grid: every claim here is in the RTAK Server README at 2.6.0-rc2
+         (cards 01-05 unchanged since 1.11.3). Wording rules for 06-12 are in CLAUDE.md,
+         "Content accuracy": voice is never end-to-end, RTAK as a whole is never
+         "CNSA 2.0 compliant", the iPhone library and Vosk are named as unaudited. -->
     <h3 class="reveal mt-16 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Core capabilities</h3>
     <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
@@ -845,20 +853,140 @@
         <h4 class="feat-title">Secure by Default</h4>
         <p class="feat-body">
           Zero-trust enrollment for every endpoint: one QR scan from ATAK or iTAK, certificates
-          over mutual TLS. Every video stream needs a credential to watch, and HTTPS is one setting
-          away. Crews keep the TAK app they trained on.
+          over mutual TLS. Every video stream needs a credential to watch, and the dashboard is
+          always HTTPS, with a free Let&rsquo;s Encrypt certificate when the server has a domain.
+          Crews keep the TAK app they trained on.
         </p>
         <div class="feat-badges">
           <span class="spec-badge">Zero-trust</span>
           <span class="spec-badge">100% ATAK &middot; iTAK</span>
-          <span class="spec-badge">Optional HTTPS</span>
+          <span class="spec-badge">Always HTTPS</span>
+        </div>
+      </article>
+
+      <article class="feat-card group">
+        <div class="feat-num" aria-hidden="true">07</div>
+        <span class="feat-icon text-cyan-300 ring-cyan-400/20 bg-cyan-400/10 group-hover:bg-cyan-400/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+        </span>
+        <h4 class="feat-title">RTAK Live: Any Phone, No App</h4>
+        <p class="feat-body">
+          Any phone joins from a QR code in its browser, with nothing to install. It shares its
+          location and live camera and has an SOS button. Tag an officer with @ and the order pops
+          up on their phone with a sound; the dashboard shows when they tapped Got it.
+        </p>
+        <div class="feat-badges">
+          <span class="spec-badge">Nothing to install</span>
+          <span class="spec-badge">SOS</span>
+          <span class="spec-badge">Orders with receipt</span>
+        </div>
+      </article>
+
+      <article class="feat-card group">
+        <div class="feat-num" aria-hidden="true">08</div>
+        <span class="feat-icon text-emerald-300 ring-emerald-400/20 bg-emerald-400/10 group-hover:bg-emerald-400/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+        </span>
+        <h4 class="feat-title">Push-to-Talk &amp; Calls</h4>
+        <p class="feat-body">
+          One team voice channel, like a walkie-talkie: hold to talk, one person at a time. One-to-one
+          calls ring a phone or Command. Voice goes through your server and is recorded; the voice
+          log plays it back and shows who listened. AES-256 on each leg, but not end-to-end: the
+          server records it, so it can hear it.
+        </p>
+        <div class="feat-badges">
+          <span class="spec-badge">Hold to talk</span>
+          <span class="spec-badge">Calls</span>
+          <span class="spec-badge">Recorded voice log</span>
+        </div>
+      </article>
+
+      <article class="feat-card group">
+        <div class="feat-num" aria-hidden="true">09</div>
+        <span class="feat-icon text-cyan-300 ring-cyan-400/20 bg-cyan-400/10 group-hover:bg-cyan-400/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+        </span>
+        <h4 class="feat-title">Hands-Free: Voice Commands</h4>
+        <p class="feat-body">
+          For busy hands: a phone on RTAK Live obeys &ldquo;OK RTAK, talk&rdquo;, &ldquo;over&rdquo;,
+          &ldquo;mayday&rdquo;, &ldquo;call command&rdquo; and a few more. The speech is recognised on
+          the phone itself (Vosk, third-party open source, not audited), and pocket mode covers the
+          screen while everything keeps running. English only; off until a phone turns it on. Not
+          yet tried with masks, noise or an iPhone.
+        </p>
+        <div class="feat-badges">
+          <span class="spec-badge">&ldquo;OK RTAK&rdquo;</span>
+          <span class="spec-badge">On the phone</span>
+          <span class="spec-badge">Pocket mode</span>
+        </div>
+      </article>
+
+      <article class="feat-card group">
+        <div class="feat-num" aria-hidden="true">10</div>
+        <span class="feat-icon text-emerald-300 ring-emerald-400/20 bg-emerald-400/10 group-hover:bg-emerald-400/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </span>
+        <h4 class="feat-title">AES-256, FIPS 140-3 Validated Modules</h4>
+        <p class="feat-body">
+          Every connection the server offers uses AES-256, through cryptographic modules validated
+          under FIPS 140-3 (CMVP #5586 and #5247). What the server stores is encrypted too: database,
+          recordings, keys and passwords. A camera that cannot encrypt stays blocked until an admin
+          allows it by name. The Security panel lists the declared exceptions. A phone&rsquo;s
+          browser is not itself a validated module: the claim is about the server&rsquo;s side of
+          every link.
+        </p>
+        <div class="feat-badges">
+          <span class="spec-badge">AES-256</span>
+          <span class="spec-badge">FIPS 140-3 modules</span>
+          <span class="spec-badge">Encrypted at rest</span>
+        </div>
+      </article>
+
+      <article class="feat-card group">
+        <div class="feat-num" aria-hidden="true">11</div>
+        <span class="feat-icon text-cyan-300 ring-cyan-400/20 bg-cyan-400/10 group-hover:bg-cyan-400/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+        </span>
+        <h4 class="feat-title">Quantum-Safe Layer</h4>
+        <p class="feat-body">
+          What RTAK Live sends, the dashboard, and the sound and picture of push-to-talk, calls and
+          live video are encrypted a second time with the CNSA 2.0 algorithms: ML-KEM-1024,
+          ML-DSA-87, AES-256, SHA-384. The Security panel shows each link as it is. RTAK as a whole
+          is not &ldquo;CNSA 2.0 compliant&rdquo;: ATAK and iTAK are not on the layer, and on an
+          iPhone the two new algorithms run in an open JavaScript library that has not been
+          independently audited and cannot promise constant-time work.
+        </p>
+        <div class="feat-badges">
+          <span class="spec-badge">ML-KEM-1024</span>
+          <span class="spec-badge">ML-DSA-87</span>
+          <span class="spec-badge">Shown link by link</span>
+        </div>
+      </article>
+
+      <article class="feat-card group">
+        <div class="feat-num" aria-hidden="true">12</div>
+        <span class="feat-icon text-emerald-300 ring-emerald-400/20 bg-emerald-400/10 group-hover:bg-emerald-400/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>
+        </span>
+        <h4 class="feat-title">Drones &amp; the RTAK Bridge</h4>
+        <p class="feat-body">
+          Each drone gets its own unit on the map and live video, with a key that only works for that
+          drone. For cameras and drone controllers on a remote site, a small box beside them &mdash;
+          the RTAK bridge &mdash; calls out to your server and carries their video in a CNSA 2.0
+          tunnel, with nothing to open on the site&rsquo;s router. The short hop from the camera to
+          its bridge is not CNSA 2.0, and no real camera or drone controller has used a bridge yet.
+        </p>
+        <div class="feat-badges">
+          <span class="spec-badge">Per-drone key</span>
+          <span class="spec-badge">Calls out only</span>
+          <span class="spec-badge">Remote sites</span>
         </div>
       </article>
 
     </div>
 
     <!-- Live interface preview -->
-    <h3 class="reveal mt-16 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Live interface &mdash; mirrors the current build, interact with it</h3>
+    <h3 class="reveal mt-16 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Live interface &mdash; a simulation of the map and video tools, interact with it</h3>
 
     <!-- ================================================== Console replica -->
     <div class="reveal mt-14 overflow-hidden rounded-2xl border border-white/10 bg-ink-950 shadow-2xl shadow-black/60">
@@ -1288,7 +1416,7 @@
       <span class="flex-1">
         <span class="flex flex-wrap items-center gap-3">
           <span class="text-xl font-bold text-white">RTAK Fleet</span>
-          <span class="rounded-md bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-amber-200 ring-1 ring-amber-400/30">In development &middot; coming November 2026</span>
+          <span class="rounded-md bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-amber-200 ring-1 ring-amber-400/30">In development &middot; coming soon</span>
         </span>
         <span class="mt-2 block text-sm leading-relaxed text-slate-400">
           The same command picture for transport companies: an in-vehicle unit that acts the moment

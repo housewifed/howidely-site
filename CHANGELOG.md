@@ -3,6 +3,30 @@
 Every change to the published site, newest first. Each version is a git tag
 and a GitHub release; pushing `main` deploys to GitHub Pages.
 
+## v1.2.0 — 13 December 2026
+
+### Changed
+- **RTAK Server section brought from 1.11 to 2.6** (a release candidate, and
+  labeled so: the badge reads "v2.6 · release candidate"). Every claim is in
+  the RTAK Server README at 2.6.0-rc2.
+  - Six new capability cards: RTAK Live (any phone, no app), push-to-talk and
+    calls, voice commands and pocket mode, AES-256 through FIPS 140-3
+    validated modules with encrypted storage, the quantum-safe (CNSA 2.0)
+    layer, and drones with the RTAK bridge.
+  - Each card states its limits: voice is recorded and is not end-to-end;
+    RTAK as a whole is not "CNSA 2.0 compliant"; on an iPhone the two new
+    algorithms run in a JavaScript library that has not been independently
+    audited; the speech recogniser is third-party and not audited; no real
+    camera or drone controller has used a bridge yet.
+  - "Secure by Default" no longer says HTTPS is optional: the dashboard is
+    always HTTPS.
+  - Drone video is described as RTMPS, RTSPS or SRT (encrypted).
+- The live interface preview is described as a simulation of the map and
+  video tools; it no longer says it mirrors the current build.
+- **RTAK Fleet: "coming November 2026" is now "coming soon"** on the home
+  page and the Fleet page (badge, text, page description). The date had
+  passed and RTAK Fleet is still in development.
+
 ## v1.1.0 — 5 October 2026
 
 ### Added
